@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misión: Cumpleaños de mi Amor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at top left, rgba(255, 0, 80, 0.35), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0, 180, 255, 0.35), transparent 35%),
+        linear-gradient(135deg, #090a1a 0%, #121326 45%, #250817 100%);
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(#ffffff 1px, transparent 1px),
+        radial-gradient(#ffcf70 1px, transparent 1px);
+      background-size: 80px 80px, 120px 120px;
+      background-position: 0 0, 40px 60px;
+      opacity: 0.25;
+      pointer-events: none;
+      animation: drift 35s linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120px); }
+    }
+
+    .hero-glow {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .glow-red {
+      background: #ff245f;
+      top: -120px;
+      left: -120px;
+    }
+
+    .glow-blue {
+      background: #2bd8ff;
+      bottom: -120px;
+      right: -120px;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      width: min(1100px, 92%);
+      margin: auto;
+      padding: 42px 0 70px;
+    }
+
+    .top-badge {
+      width: fit-content;
+      margin: 0 auto 18px;
+      padding: 9px 18px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      letter-spacing: 2px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #ffd88a;
+      box-shadow: 0 0 24px rgba(255, 208, 104, 0.18);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 42px 22px 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      text-shadow: 0 0 18px rgba(255, 40, 85, 0.55), 0 0 40px rgba(32, 190, 255, 0.28);
+    }
+
+    .hero h1 span {
+      display: block;
+      color: #ffd36a;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    }
+
+    .subtitle {
+      margin: 22px auto 0;
+      max-width: 680px;
+      color: #f1e9ff;
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      line-height: 1.6;
+    }
+
+    .countdown-panel {
+      margin: 30px auto 0;
+      max-width: 760px;
+      padding: 20px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+    }
+
+    .countdown-title {
+      color: #ffd36a;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .time-box {
+      padding: 16px 8px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+    }
+
+    .time-box small {
+      color: #d7d4ef;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .mission-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .mission-card {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      position: relative;
+      padding: 34px 28px 32px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      border-radius: 10px 34px 10px 34px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 8px);
+      border: 1px solid rgba(255, 211, 106, 0.38);
+      overflow: hidden;
+      box-shadow: 0 22px 70px rgba(0,0,0,0.34);
+      transition: transform .25s ease, border .25s ease, box-shadow .25s ease;
+      padding: 34px 28px 32px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      position: relative;
+      min-height: 260px;
+      padding: 22px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+      transition: transform .25s ease, border .25s ease, box-shadow .25s ease;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 211, 106, 0.6);
+      box-shadow: 0 25px 80px rgba(255, 45, 95, 0.18);
+    }
+
+    .mission-card::before {
+      content: "CLASSIFIED";
+      position: absolute;
+      top: 18px;
+      right: -42px;
+      transform: rotate(35deg);
+      padding: 7px 52px;
+      background: rgba(255, 45, 95, .16);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.52);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+
+    .day-label {
+padding:10px 18px;
+margin-bottom:0;
+      top:0;
+      margin-bottom:18px;
+      margin-right:8px;
+      position: relative;
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 211, 106, 0.14);
+      color: #ffd36a;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .icon {
+margin:34px 0 24px;
+      position: relative;
+      font-size: 44px;
+      margin: 20px 0 12px;
+      filter: drop-shadow(0 0 16px rgba(255,211,106,0.45));
+    }
+
+    .badge-wrap{
+justify-content:space-between;
+row-gap:14px;
+margin-bottom:30px;
+padding-top:6px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:18px;
+align-items:center;
+}
+
+.status-badge{
+background:rgba(255,211,106,.12);
+color:#ffd36a;
+margin-left:8px;
+padding:7px 12px;
+border-radius:999px;
+background:rgba(255,211,106,.12);
+font-size:11px;
+letter-spacing:1px;
+color:#ffd36a;
+font-weight:800;
+}
+
+.mission-card h3 {
+margin-bottom:24px;
+line-height:1.2;
+      position: relative;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .mission-card p {
+margin-bottom:34px;
+min-height:110px;
+      position: relative;
+      color: #e8e5f6;
+      line-height: 1.5;
+    }
+
+    .open-btn {
+position:relative;
+left:auto;
+right:auto;
+bottom:auto;
+margin-top:auto;
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      border: 0;
+      padding: 13px 16px;
+      border-radius: 16px;
+      color: #180711;
+      background: linear-gradient(135deg, #ffd36a, #ff7a3d);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(255, 122, 61, .28);
+      transition: transform .2s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .locked {
+      filter: grayscale(.25);
+      opacity: .62;
+    }
+
+    .locked .open-btn {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .gauntlet-panel {
+      margin: 22px auto 0;
+      max-width: 760px;
+      padding: 18px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 211, 106, 0.25);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.26);
+    }
+
+    .gauntlet-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffd36a;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    #progressFill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2d5f, #ffd36a, #2bd8ff);
+      box-shadow: 0 0 22px rgba(255,211,106,.75);
+      transition: width .5s ease;
+    }
+
+    .gem-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .mini-gem {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      filter: grayscale(1);
+      opacity: .55;
+      transition: .35s ease;
+    }
+
+    .mini-gem.collected {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.12);
+      box-shadow: 0 0 25px rgba(255,211,106,.85), 0 0 45px rgba(43,216,255,.28);
+      animation: gemPulse 1.3s ease infinite alternate;
+    }
+
+    .mission-card.collected {
+      border-color: rgba(255, 211, 106, 0.85);
+      box-shadow: 0 0 30px rgba(255, 211, 106, .22), 0 20px 70px rgba(0,0,0,.3);
+    }
+
+    .mission-card.collected::after {
+content: "ACCESO OTORGADO";
+background: rgba(41,255,170,.14);
+border:1px solid rgba(41,255,170,.45);
+color:#72ffd0;
+transform: rotate(-18deg);
+top:22px;
+right:-34px;
+padding:8px 58px;
+top:78px;
+right:28px;
+      content: "ACCESO OTORGADO";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 7px 12px;
+      border-radius: 3px;
+      background: rgba(74,255,157,.12);
+      color: #7dffb2;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      font-weight: 900;
+      border: 1px solid rgba(74,255,157,.35);
+    }
+
+    @keyframes gemPulse {
+      from { box-shadow: 0 0 18px rgba(255,211,106,.55); }
+      to { box-shadow: 0 0 34px rgba(255,211,106,1), 0 0 60px rgba(255,45,95,.36); }
+    }
+
+    .gem-burst {
+      animation: burst .75s ease;
+    }
+
+    @keyframes burst {
+      0% { transform: scale(1); filter: brightness(1); }
+      45% { transform: scale(1.18); filter: brightness(1.9); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    .secret-gift {
+      display: none;
+      margin: 28px auto 0;
+      text-align: center;
+      padding: 26px;
+      border-radius: 30px;
+      background: radial-gradient(circle at top, rgba(255,211,106,.32), rgba(255,255,255,.07));
+      border: 1px solid rgba(255,211,106,.45);
+      box-shadow: 0 0 45px rgba(255,211,106,.22);
+      animation: secretGlow 1.3s ease infinite alternate;
+    }
+
+    .secret-gift.show {
+      display: block;
+    }
+
+    .secret-gift button {
+      margin-top: 16px;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg,#ffd36a,#ff7a3d);
+      color: #1b0911;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    @keyframes secretGlow {
+      from { box-shadow: 0 0 24px rgba(255,211,106,.25); }
+      to { box-shadow: 0 0 55px rgba(255,211,106,.65), 0 0 85px rgba(255,45,95,.28); }
+    }
+
+    .final-card {
+      margin: 34px auto 0;
+      padding: 28px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255, 35, 92, 0.22), rgba(46, 204, 255, 0.18));
+      border: 1px solid rgba(255,255,255,0.18);
+      text-align: center;
+      box-shadow: 0 25px 90px rgba(0,0,0,.32);
+    }
+
+    .final-card h2 {
+      color: #ffd36a;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(3, 4, 13, .76);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(520px, 100%);
+      padding: 30px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top left, rgba(255,211,106,.25), transparent 36%),
+        linear-gradient(145deg, #16182f, #270b1b);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 30px 100px rgba(0,0,0,.6);
+      text-align: center;
+      animation: pop .25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box .big-icon {
+      font-size: 64px;
+      margin-bottom: 14px;
+    }
+
+    .modal-box h2 {
+      color: #ffd36a;
+      margin-bottom: 12px;
+      font-size: 1.8rem;
+    }
+
+    .modal-box p {
+      color: #f4efff;
+      line-height: 1.7;
+      font-size: 1.04rem;
+    }
+
+    .close-btn {
+      margin-top: 22px;
+      border: 0;
+      border-radius: 15px;
+      padding: 12px 18px;
+      font-weight: 800;
+      background: #fff;
+      color: #1b1020;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      body > div[style*="position:fixed"][style*="left:15px"],
+      body > div[style*="position:fixed"][style*="right:15px"] {
+        display: none !important;
+      }
+
+      main { max-width: 92% !important; }
+    }
+
+    @media (max-width: 560px) {
+      main { padding-top: 26px; }
+      .timer { grid-template-columns: repeat(2, 1fr); }
+      .mission-card { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="hero-glow glow-red"></div>
+  <div class="hero-glow glow-blue"></div>
+
+  <div style="position:fixed;left:15px;top:50%;transform:translateY(-50%);z-index:3;width:170px;display:flex;justify-content:center;">
+<img src="captain-america-looking-at-you-11549475898ial6rwyalu.png" alt="Zona foto Spiderman" style="width:100%;max-height:480px;object-fit:cover;border-radius:28px;border:2px dashed rgba(255,255,255,.45);box-shadow:0 0 35px rgba(255,0,80,.25);padding:8px;background:rgba(255,255,255,.06)">
+</div>
+<div style="position:fixed;right:15px;top:50%;transform:translateY(-50%);z-index:3;width:170px;display:flex;justify-content:center;">
+<img src="spider-man-clip-art-spider-man.jpg" alt="Zona foto Capitan America" style="width:100%;max-height:480px;object-fit:cover;border-radius:28px;border:2px dashed rgba(255,255,255,.45);box-shadow:0 0 35px rgba(0,180,255,.25);padding:8px;background:rgba(255,255,255,.06)">
+</div>
+<audio id="bgmusic">
+<source src="Alan Silvestri - Portals (From Avengers_ EndgameAudio Only).mp3" type="audio/mpeg">
+</audio>
+<button onclick="toggleMusic()" style="position:fixed;top:20px;right:30px;z-index:5;padding:12px 18px;border-radius:18px;border:none;font-weight:800;cursor:pointer;">🎵 Música</button>
+<button ondblclick="reiniciarMisiones()" title="Doble click secreto para reset" style="position:fixed;top:20px;left:30px;z-index:5;padding:12px 18px;border-radius:18px;border:none;font-weight:800;cursor:pointer;">🛡 Panel S.H.I.E.L.D</button>
+<main style="max-width:760px">
+    <section class="hero">
+      <div class="top-badge">S.H.I.E.L.D. CLASSIFIED DOSSIER</div>
+      <h1>Operación Amor <span>Infinity Mission</span></h1>
+      <p class="subtitle">
+        Bienvenida, mi heroína favorita. Desde hoy recibirás pistas secretas.
+        Cada día se abrirá una nueva misión hasta revelar tu regalo final.
+      </p>
+
+      <div class="countdown-panel">
+        <div class="countdown-title">Cuenta regresiva para la gran revelación</div>
+        <div class="timer">
+          <div class="time-box"><strong id="days">00</strong><small>Días</small></div>
+          <div class="time-box"><strong id="hours">00</strong><small>Horas</small></div>
+          <div class="time-box"><strong id="minutes">00</strong><small>Min</small></div>
+          <div class="time-box"><strong id="seconds">00</strong><small>Seg</small></div>
+        </div>
+      </div>
+
+      <div class="gauntlet-panel">
+        <div class="gauntlet-head">
+          <span>Guantelete del amor</span>
+          <strong id="progressText">0/6 gemas reunidas</strong>
+        </div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <div class="gem-row" id="gemRow"></div>
+      </div>
+    </section>
+
+    <section class="mission-grid" id="missionGrid"></section>
+
+    <section class="secret-gift" id="secretGift">
+      <h2>🎁 PROTOCOLO INFINITO DESBLOQUEADO</h2>
+      <p>Has reunido las 6 gemas. El regalo secreto ya está listo para revelarse.</p>
+      <button onclick="abrirRegaloSecreto()">ABRIR ARCHIVO CONFIDENCIAL</button>
+    </section>
+
+    <section class="final-card">
+      <h2>Mensaje del comandante ❤️</h2>
+      <p>
+        No eres parte de mi universo... tú eres mi universo favorito.
+        Prepárate, porque esta misión termina con una sorpresa hecha solo para ti.
+      </p>
+    </section>
+
+    <p class="footer-note">Hecho con amor por alguien que te quiere ver sonreír ✨</p>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="big-icon" id="modalIcon">🎁</div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button class="close-btn" onclick="closeModal()">Cerrar misión</button>
+    </div>
+  </div>
+
+  <script>
+    // Cambia esta fecha por el cumpleaños o día final de la sorpresa.
+    const fechaFinal = new Date("2026-04-30T00:00:00-05:00");
+    
+    // Cambia estas fechas según los días en los que quieres desbloquear pistas.
+    const misiones = [
+      {
+        dia: 1,
+        fecha: "2026-04-27",
+        icono: "🛡️",
+        titulo: "Misión 01: El inicio",
+        descripcion: "Tu aventura comienza hoy. Abre esta pista y acepta tu destino.",
+        pista: "Pista 1: Tu regalo no es algo cualquiera... está pensado para que lo vivamos o recordemos juntos."
+      },
+      {
+        dia: 2,
+        fecha: "2026-04-28",
+        icono: "⚡",
+        titulo: "Misión 02: Energía infinita",
+        descripcion: "Una pista cargada de poder, emoción y mucho cariño.",
+        pista: "Pista 2: Hay un héroe en esta misión que no vuela… pero se balancea entre edificios."
+      },
+      {
+        dia: 3,
+        fecha: "2026-04-29",
+        icono: "🕷️",
+        titulo: "Misión 03: Sentido especial",
+        descripcion: "Solo una verdadera heroína puede descubrir esta señal.",
+        pista: "Pista 3: No lo vas a descubrir tan fácil, pero te prometo que cada detalle fue elegido pensando en ti."
+      },
+      {
+        dia: 4,
+        fecha: "2026-04-29",
+        icono: "🌌",
+        titulo: "Misión 04: Multiverso",
+        descripcion: "De todos los universos posibles, elegí este contigo.",
+        pista: "Pista 4: Mañana es tu gran día. La última misión está por abrirse... prepárate para la sorpresa final."
+      },
+      {
+        dia: 5,
+        fecha: "2026-04-30",
+        icono: "💚",
+        titulo: "Misión 05: Gema del Tiempo",
+        descripcion: "El tiempo se detiene cuando sonríes.",
+        pista: "Pista 5: Llegó tu día. Esta gema guarda todos los momentos bonitos que ya vivimos y los que todavía nos faltan vivir."
+      },
+      {
+        dia: 6,
+        fecha: "2026-04-30",
+        icono: "💎",
+        titulo: "Misión Final: Gema del Amor",
+        descripcion: "La última puerta se abre. Aquí está la sorpresa final.",
+        pista: "ltima pista: tu regalo cabe en una caja, pero dentro guarda toda una batalla."
+      }
+    ];
+
+    const grid = document.getElementById("missionGrid");
+
+// Hora Perú (Lima)
+const hoyTexto = new Intl.DateTimeFormat(
+'en-CA',
+{ timeZone:'America/Lima' }
+).format(new Date());
+
+    function renderMisiones() {
+      grid.innerHTML = "";
+
+      misiones.forEach((mision, index) => {
+        const desbloqueada = hoyTexto >= mision.fecha;
+        const reunida = localStorage.getItem(`gema_${mision.dia}`) === "true";
+        const card = document.createElement("article");
+        card.className = `mission-card ${desbloqueada ? "" : "locked"} ${reunida ? "collected" : ""}`;
+
+        card.innerHTML = `
+          <div class='badge-wrap'>
+            <span class="day-label">ARCHIVO GEMA-${String(mision.dia).padStart(2,'0')}</span>
+            <span class='status-badge'>${reunida ? 'REUNIDA' : 'RESTRINGIDO'}</span>
+          </div>
+          <div class="icon">${desbloqueada ? mision.icono : "🔒"}</div>
+          <div style="position:relative;color:#ffd36a;font-size:11px;letter-spacing:1.5px;font-weight:900;margin-bottom:10px;">EXPEDIENTE S.H.I.E.L.D // NIVEL ALFA</div>
+          <h3>${mision.titulo}</h3>
+          <p>${desbloqueada ? mision.descripcion : "Esta gema aún está protegida. Vuelve en la fecha indicada."}</p>
+
+          <button class="open-btn" ${desbloqueada ? "" : "disabled"}>
+            ${desbloqueada ? (reunida ? "Abrir expediente" : "Autenticar agente") : `Disponible el ${formatearFecha(mision.fecha)}`}
+          </button>
+        `;
+
+        const boton = card.querySelector("button");
+        if (desbloqueada) {
+          boton.addEventListener("click", () => {
+            if (reunida) {
+              openModal(mision);
+            } else {
+              openQuizModal(mision, index, card);
+            }
+          });
+        }
+
+        grid.appendChild(card);
+      });
+
+      actualizarProgreso();
+    }
+
+    const quizzes=[
+{q:'Soy tu amigo vecinal y lanzo telarañas ¿quién soy?',a:'spiderman'},
+{q:'Tengo un escudo y digo vengadores unidos ',a:'capitan america'},
+{q:'¿Cómo se llaman las 6 piedras poderosas?',a:'gemas del infinito'},
+{q:'¿Quién usa la armadura roja y dorada?',a:'iron man'},
+{q:'¿Qué héroe controla el trueno?',a:'thor'},
+{q:'¿Qué equipo forman todos juntos?',a:'avengers'}
+];
+
+function getQuiz(i){return quizzes[i]}
+
+function validarGema(dia,index){
+const input=document.getElementById('quizAnswer');
+const val=input.value.toLowerCase().trim();
+const ok=quizzes[index].a;
+if(val.includes(ok)){
+localStorage.setItem(`gema_${dia}`,'true');
+document.getElementById('modalIcon').textContent=misiones[index].icono;
+document.getElementById('modalTitle').textContent='¡GEMA DESBLOQUEADA!';
+document.getElementById('modalText').innerHTML=`<strong>${misiones[index].titulo}</strong><br><br>${misiones[index].pista}`;
+hablarComoJarvis('Acceso aprobado. Gema adquirida. El expediente ha sido actualizado.');
+renderMisiones();
+}else{
+input.value='';
+input.placeholder='Casi heroína, intenta otra vez';
+hablarComoJarvis('Respuesta incorrecta. Intenta otra vez, agente.');
+}
+}
+
+function openQuizModal(mision,index){
+  document.getElementById('modalIcon').textContent='🧠';
+  document.getElementById('modalTitle').textContent='AUTENTICAR AGENTE';
+  document.getElementById('modalText').innerHTML=`
+    <strong>${quizzes[index].q}</strong>
+    <input id="quizAnswer" placeholder="Escribe tu respuesta" style="width:100%;padding:14px;margin-top:18px;border-radius:14px;border:none;font-size:16px;">
+    <button onclick="validarGema(${mision.dia},${index})" style="width:100%;margin-top:14px;padding:14px;border:none;border-radius:14px;font-weight:900;background:linear-gradient(135deg,#ffd36a,#ff7a3d);cursor:pointer;">VALIDAR ACCESO</button>
+  `;
+  document.getElementById('modal').classList.add('show');
+  setTimeout(()=>document.getElementById('quizAnswer')?.focus(),200);
+}
+
+function actualizarProgreso() {
+      const total = misiones.length;
+      const reunidas = misiones.filter(m => localStorage.getItem(`gema_${m.dia}`) === "true").length;
+      const porcentaje = Math.round((reunidas / total) * 100);
+
+      document.getElementById("progressText").textContent = `${reunidas}/${total} gemas reunidas`;
+      document.getElementById("progressFill").style.width = `${porcentaje}%`;
+
+      const gemRow = document.getElementById("gemRow");
+      gemRow.innerHTML = "";
+
+      misiones.forEach(m => {
+        const mini = document.createElement("div");
+        mini.className = `mini-gem ${localStorage.getItem(`gema_${m.dia}`) === "true" ? "collected" : ""}`;
+        mini.textContent = m.icono;
+        gemRow.appendChild(mini);
+      });
+
+      const secretGift = document.getElementById("secretGift");
+      if (reunidas === total) {
+        secretGift.classList.add("show");
+      } else {
+        secretGift.classList.remove("show");
+      }
+    }
+
+    function openModal(mision) {
+      document.getElementById("modalIcon").textContent = mision.icono;
+      document.getElementById("modalTitle").textContent = mision.titulo;
+      document.getElementById("modalText").textContent = mision.pista;
+      document.getElementById("modal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    function formatearFecha(fecha) {
+      const [year, month, day] = fecha.split("-");
+      return `${day}/${month}`;
+    }
+
+    function actualizarCountdown() {
+      const ahora = new Date().getTime();
+      const distancia = fechaFinal.getTime() - ahora;
+
+      if (distancia <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((distancia / (1000 * 60)) % 60);
+      const segundos = Math.floor((distancia / 1000) % 60);
+
+      document.getElementById("days").textContent = String(dias).padStart(2, "0");
+      document.getElementById("hours").textContent = String(horas).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutos).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(segundos).padStart(2, "0");
+    }
+
+    cargarProgresoDesdeURL();
+    renderMisiones();
+    actualizarCountdown();
+    setInterval(actualizarCountdown, 1000);
+function toggleMusic(){const music=document.getElementById('bgmusic'); if(music.paused){music.play()} else {music.pause()}}
+
+function hablarComoJarvis(texto){
+  if(!('speechSynthesis' in window)) return;
+  const voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = 'es-ES';
+  voz.rate = 0.86;
+  voz.pitch = 0.72;
+  voz.volume = 1;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(voz);
+}
+
+function iniciarMusica(){
+  const music = document.getElementById('bgmusic');
+  music.volume = 0.25;
+  music.play().catch(error => {
+    console.log('Audio bloqueado:', error);
+  });
+}
+
+document.addEventListener('click', function iniciarJarvis(){
+
+  let mensaje='';
+
+  if(hoyTexto==="2026-04-27"){
+    mensaje='Bienvenida agente. Primera misión disponible. La primera gema espera ser encontrada.';
+  }
+  else if(hoyTexto==="2026-04-28"){
+    mensaje='Agente, una nueva señal ha sido detectada. La segunda gema ha despertado.';
+  }
+  else if(hoyTexto==="2026-04-29"){
+    mensaje='Dos expedientes secretos están activos hoy. El multiverso se está abriendo.';
+  }
+  else if(hoyTexto==="2026-04-30"){
+    mensaje='Feliz cumpleaños agente. Hoy se revela el protocolo infinito.';
+  }
+  else{
+    mensaje='Bienvenida agente. La misión continúa.';
+  }
+
+  hablarComoJarvis(mensaje);
+  iniciarMusica();
+
+  document.removeEventListener('click', iniciarJarvis);
+
+},{once:true});
+
+function toggleMusic(){
+  const music = document.getElementById('bgmusic');
+  music.volume = 0.25;
+
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+}
+function reiniciarMisiones(){
+let code = prompt('Código SHIELD:');
+if(code==='STARK3000'){
+for(let i=1;i<=6;i++){
+localStorage.removeItem(`gema_${i}`)
+}
+history.replaceState(null,'',window.location.pathname);
+renderMisiones();
+alert('Misiones reiniciadas');
+}else if(code){
+alert('Código incorrecto agente');
+}
+}
+
+function abrirRegaloSecreto(){
+  hablarComoJarvis('Protocolo final desbloqueado. Feliz cumpleaños, mi amor. Tu regalo secreto está listo.');
+  document.getElementById('modalIcon').textContent='🎁';
+  document.getElementById('modalTitle').textContent='PROYECTO SORPRESA DE CUMPLEAÑOS';
+  document.getElementById('modalText').textContent='JAJAJA NO SERA TAN FACIL AMOR , TE FALTA LA BATALLA CONMIGO';
+  document.getElementById('modal').classList.add('show');
+}
+
+function actualizarURLProgreso(){
+  const gemas = [];
+
+  for(let i=1;i<=6;i++){
+    if(localStorage.getItem(`gema_${i}`)==='true'){
+      gemas.push(i);
+    }
+  }
+
+  const nuevaURL =
+    `${window.location.origin}${window.location.pathname}?g=${gemas.join(',')}`;
+
+  history.replaceState(null,'',nuevaURL);
+}
+
+function cargarProgresoDesdeURL(){
+  const params = new URLSearchParams(window.location.search);
+  const gemas = params.get('g');
+
+  if(!gemas) return;
+
+  gemas.split(',').forEach(g=>{
+    localStorage.setItem(`gema_${g}`,'true');
+    actualizarURLProgreso();
+  });
+}
+
+  </script>
+</body>
+</html>
